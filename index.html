@@ -845,6 +845,91 @@
  }
  .accordion-body .ref-list a { color: var(--accent); word-break: break-all; }
 
+ 
+    /* === Back-to-Top Button === */
+    #back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 9999;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(17,17,26,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity .3s, visibility .3s, transform .3s, background .2s, border-color .2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    #back-to-top:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    @media (max-width: 768px) {
+      #back-to-top { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+    }
+
+    /* === Section Permalink === */
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-permalink {
+      opacity: 0;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85em;
+      transition: opacity .2s, color .2s;
+      position: relative;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .section-permalink svg {
+      display: block;
+    }
+    .section-header:hover .section-permalink,
+    .section-permalink:focus {
+      opacity: 0.6;
+    }
+    .section-permalink:hover {
+      opacity: 1 !important;
+      color: var(--accent);
+    }
+    .permalink-tooltip {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .permalink-tooltip.show {
+      opacity: 1;
+    }
+
  </style>
 </head>
 
@@ -4465,6 +4550,53 @@
  </div>
  </div>
  </footer>
+
+
+<!-- Back-to-Top Button -->
+<button id="back-to-top" aria-label="ページ先頭に戻る" title="先頭に戻る">
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="15 12 10 7 5 12"/>
+  </svg>
+</button>
+
+<script>
+(function() {
+  // Back-to-top button
+  var btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }, { passive: true });
+  btn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Section permalink copy
+  document.querySelectorAll('.section-permalink').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var url = window.location.origin + window.location.pathname + this.getAttribute('href');
+      navigator.clipboard.writeText(url).then(function() {
+        var tooltip = link.querySelector('.permalink-tooltip');
+        if (tooltip) {
+          tooltip.textContent = 'Copied!';
+          tooltip.classList.add('show');
+          setTimeout(function() {
+            tooltip.classList.remove('show');
+            setTimeout(function() { tooltip.textContent = 'リンクをコピー'; }, 200);
+          }, 1500);
+        }
+      });
+      // Also update URL hash
+      history.replaceState(null, '', this.getAttribute('href'));
+    });
+  });
+})();
+</script>
 
 </body>
 
