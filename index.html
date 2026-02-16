@@ -755,6 +755,72 @@
         page-break-inside: avoid;
       }
     }
+  
+    /* === Accordion Component === */
+    .accordion-section { margin-top: 24px; }
+    .accordion-item {
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+      transition: background .2s;
+    }
+    .accordion-item:hover { background: rgba(255,255,255,0.04); }
+    .accordion-toggle { display: none; }
+    .accordion-label {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 20px; cursor: pointer;
+      font-weight: 600; font-size: 1.05rem;
+      color: var(--text); user-select: none; transition: color .2s;
+    }
+    .accordion-label:hover { color: var(--accent); }
+    .accordion-label .acc-icon { font-size: 1.3em; }
+    .accordion-label .acc-arrow {
+      margin-left: auto; font-size: 0.75em;
+      transition: transform .3s; opacity: 0.4;
+    }
+    .accordion-toggle:checked + .accordion-label .acc-arrow {
+      transform: rotate(180deg); opacity: 0.8;
+    }
+    .accordion-body {
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      padding: 0 20px;
+    }
+    .accordion-toggle:checked ~ .accordion-body {
+      max-height: 99999px; padding: 0 20px 20px;
+    }
+    .accordion-body h3 {
+      font-size: 1.05rem; margin-top: 20px; margin-bottom: 8px;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-bottom: 6px;
+    }
+    .accordion-body h4 {
+      font-size: 0.95rem; margin-top: 16px; margin-bottom: 6px;
+      color: var(--text); opacity: 0.9;
+    }
+    .accordion-body p {
+      margin: 8px 0; line-height: 1.7; font-size: 0.92rem;
+    }
+    .accordion-body .compact-list {
+      margin: 8px 0 8px 16px; padding: 0;
+    }
+    .accordion-body .compact-list li {
+      margin-bottom: 6px; line-height: 1.6;
+      font-size: 0.9rem; list-style: disc;
+    }
+    .accordion-body .table-wrap { margin: 12px 0; }
+    .accordion-body .table-wrap table { font-size: 0.85rem; }
+    .accordion-body .ref-list {
+      font-size: 0.82rem; line-height: 1.5;
+      opacity: 0.7; margin-top: 4px;
+    }
+    .accordion-body .ref-list a {
+      color: var(--accent); word-break: break-all;
+    }
+
   </style>
 </head>
 
@@ -807,6 +873,7 @@
       <a href="#rt">放射線治療</a>
       <a href="#mgmt">管理加算</a>
       <a href="#remote">遠隔画像診断</a>
+    <a href="#analysis-doc">分析資料</a>
       <a href="#sim">外来シミュレーション</a>
       <a href="#market">市場動向</a>
       <a href="#estimate">利用件数推計</a>
@@ -3123,6 +3190,1245 @@
     </section>
 
   </main>
+
+  
+  <!-- ===== SECTION: 分析ドキュメント (Accordion) ===== -->
+  <section class="section" id="analysis-doc">
+    <div class="section-header">
+      <span class="section-num">A</span>
+      <h2 class="section-title">📄 診療報酬改定分析 — 包括的マーケティング白書</h2>
+    </div>
+
+    <div class="info-box highlight">
+      <strong>参考ドキュメント：</strong>2020〜2026年の診療報酬改定と画像診断市場の変遷をまとめた分析白書（全6章＋付録）。各セクションのタイトルをクリックすると内容が展開されます。
+    </div>
+
+    <div class="accordion-section">
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-0">
+      <label class="accordion-label" for="acc-0">
+        <span class="acc-icon">📋</span>
+        <span>まえがき</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <p>本書は、2020年から2026年にかけての日本の診療報酬改定を「医科の画像診断」とその関連検査に焦点を当てて総括したマーケティング白書である。読者の皆様は医療機関経営者、医療機器メーカー、システムベンダー等であり、本白書はこれらのステークホルダーが政策動向を理解し、戦略的な意思決定を行うための情報提供を目的としている。公的資料や信頼性の高い発表を中心に情報を収集し、診療報酬点数の変遷、検査件数・市場規模の推計、政策の背景や今後の方向性を包括的にまとめた。</p>
+      <p>本白書の構成は以下の通りである。</p>
+      <ul class="compact-list">
+      <li>診療報酬制度の概要—日本の診療報酬制度や改定サイクル、点数表の仕組みを解説する。</li>
+      <li>画像診断関連診療報酬の変遷（2020〜2026年）—CT・MRI・PET/CT・超音波検査・心電図・その他検査について、2020年、2022年、2024年、2026年の点数を比較し、主要な変更点を表とともにまとめる。</li>
+      <li>検査件数および市場規模の推計—公的統計や研究報告を基に、装置別の年間検査件数を推計し、施設区分（病院・クリニック）別に総点数や総件数をシミュレーションする。患者の外来診療における実際の請求事例も提示する。</li>
+      <li>政策背景と改定の方向性—2026年改定案に込められた政策目標を整理し、遠隔診断・デジタルトランスフォーメーション・地域連携強化などのテーマを解説する。</li>
+      <li>市場動向と投資機会—画像診断機器の更新需要やレセプトコンピュータシステムの更新ニーズを分析し、医療機関およびメーカーの視点から今後の投資機会を示す。</li>
+      <li>総括と展望—2020年からの改定の流れを俯瞰し、今後の診療報酬改定や市場の方向性を予測する。</li>
+      </ul>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-1">
+      <label class="accordion-label" for="acc-1">
+        <span class="acc-icon">🏛️</span>
+        <span>1. 日本の診療報酬制度の概要</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <h3>1.1 制度の基本構造</h3>
+      <p>日本の診療報酬制度は、国が医療行為ごとに定めた点数によって医療機関の収入を規定する仕組みである。診療行為や検査項目には共通の点数（例：初診料、再診料）と各分野固有の点数が設定されており、1点＝10円を基本単価として医療機関に支払われる。保険診療では患者負担が原則3割（高齢者や子どもは割合が異なる）であるため、点数×10円×負担割合が患者の窓口負担となる。</p>
+      <p>診療報酬は2年ごとに改定され、制度全体の財源や医療政策を反映する。2020年、2022年、2024年には通常改定が実施され、2026年は現時点で「改定案」が提示されている段階である。</p>
+      <h3>1.2 医科の画像診断分野</h3>
+      <p>画像診断分野にはCT（コンピュータ断層撮影）、MRI（磁気共鳴画像）、PET/CT・PET/MRI、超音波検査、心電図検査、放射線治療といった広範な技術が含まれる。これらは高度な医療機器と専門職に支えられ、患者の診断・治療方針決定に不可欠な役割を果たす。また、疾患の早期発見や遠隔医療の普及など、社会的な需要が年々増大している。</p>
+      <p>次章では、2020年から2026年までの診療報酬改定で、画像診断関連の点数がどのように変化したかを詳細に比較する。</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-2">
+      <label class="accordion-label" for="acc-2">
+        <span class="acc-icon">📊</span>
+        <span>2. 画像診断関連診療報酬の変遷（2020〜2026年）</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <p>本章ではCT、MRI、PET/CT・PET/MRI、超音波検査、心電図、放射線治療とその他診療項目について、2020年、2022年、2024年および2026年改定案を比較する。点数の変動だけでなく、施設基準や加算要件の変更、追加された新技術も明記しながら表にまとめる。</p>
+      <h3>2.1 CT検査</h3>
+      <p>CT検査は多列化が進み、装置の性能に応じて点数が段階的に設定されている。また、造影剤使用や特定の部位の検査には別途加算が存在する。以下に2020年から2026年までの主要なカテゴリの点数をまとめた。</p>
+      <h4>2.1.1 CTカテゴリ別点数の推移</h4>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>改定年度</th>
+<th>カテゴリ・装置性能</th>
+<th>点数 (共同利用あり)</th>
+<th>点数 (共同利用なし)</th>
+<th>主要な加算・備考</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td>64列以上マルチスライスCT</td>
+<td class="num">1000点</td>
+<td class="num">1000点</td>
+<td class="num">造影剤加算500点、冠動脈CT加算600点。</td>
+</tr>
+<tr>
+<td></td>
+<td>16–64列</td>
+<td class="num">900点</td>
+<td class="num">900点</td>
+<td class="num">腹部単純CTや頭部CTなどで同点数。</td>
+</tr>
+<tr>
+<td></td>
+<td>4–16列</td>
+<td class="num">770点</td>
+<td class="num">770点</td>
+<td class="num">2020年時点の旧カテゴリ。</td>
+</tr>
+<tr>
+<td></td>
+<td>4列未満</td>
+<td class="num">580点</td>
+<td class="num">580点</td>
+<td>旧世代装置向け。</td>
+</tr>
+<tr>
+<td><strong>2022年</strong></td>
+<td>64列以上マルチスライスCT</td>
+<td class="num">1020点</td>
+<td class="num">1000点</td>
+<td class="num">2022年改定では共同利用（患者紹介等）の場合＋20点[1]。</td>
+</tr>
+<tr>
+<td></td>
+<td>16–64列</td>
+<td class="num">900点</td>
+<td class="num">900点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>4–16列</td>
+<td class="num">750点</td>
+<td class="num">750点</td>
+<td>微減。</td>
+</tr>
+<tr>
+<td></td>
+<td>4列未満</td>
+<td class="num">560点</td>
+<td class="num">560点</td>
+<td>微減。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td>64列以上マルチスライスCT</td>
+<td class="num">1020点</td>
+<td class="num">1000点</td>
+<td class="num">造影剤加算500点、冠動脈CT 600点、全身外傷CT 800点、FFR-CT 7,800点など[2]。</td>
+</tr>
+<tr>
+<td></td>
+<td>16–64列</td>
+<td class="num">900点</td>
+<td class="num">900点</td>
+<td>同上。</td>
+</tr>
+<tr>
+<td></td>
+<td>4–16列</td>
+<td class="num">750点</td>
+<td class="num">750点</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>4列未満</td>
+<td class="num">560点</td>
+<td class="num">560点</td>
+<td></td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年改定案</strong></td>
+<td>128列以上（新設）</td>
+<td class="num">1120点</td>
+<td class="num">1100点</td>
+<td class="num">64列以上カテゴリーから100点増。共同利用加算＋20点を含むと1120点[3]。</td>
+</tr>
+<tr>
+<td></td>
+<td>64列〜128列</td>
+<td class="num">1020点</td>
+<td class="num">1000点</td>
+<td class="num">共同利用加算＋20点[3]。</td>
+</tr>
+<tr>
+<td></td>
+<td>16〜64列</td>
+<td class="num">900点</td>
+<td class="num">900点</td>
+<td>据置。</td>
+</tr>
+<tr>
+<td></td>
+<td>4〜16列</td>
+<td class="num">750点</td>
+<td class="num">750点</td>
+<td>据置。</td>
+</tr>
+<tr>
+<td></td>
+<td>4列未満</td>
+<td class="num">560点</td>
+<td class="num">560点</td>
+<td>据置。</td>
+</tr>
+</tbody></table></div>
+      <p>要点解説：2026年改定案では、128列以上の高性能CTに対し新たに100点の増点が設定され、共同利用が前提となった場合＋20点の加算が適用される[3]。これにより、旧64列以上のカテゴリに比べ最大120点の差が生じる。FFR-CT（冠動脈機能解析）に関しては従来7,800点であったが、2026年案では9,400点へ増点される[3]。また、大腸CT加算（64列以上620点・16–64列500点）や全身外傷CT（800点）など特定の検査加算も継続している[2]。</p>
+      <h4>2.1.2 CT検査の加算と施設基準</h4>
+      <p>CT検査には造影剤使用や特定部位の検査に応じた加算が定められている。2024年版までの主な加算を以下に示す[2]。</p>
+      <ul class="compact-list">
+      <li>造影剤加算（D208-2相当）：500点。造影剤を使用した場合に加算。2026年案でも同等の加算が継続。</li>
+      <li>冠動脈CT加算（心臓CT）：600点。冠動脈狭窄を評価する目的で実施するCT検査。FFR-CTは2026年案で9,400点と大幅に増点された[3]。</li>
+      <li>大腸CT加算：64列以上620点、16–64列500点。大腸腫瘍等を評価する場合。</li>
+      <li>全身外傷CT加算：800点。外傷患者に対して複数部位を同時に撮影する場合。</li>
+      <li>再診の場合：同じ月に同じ検査を再度行う場合は80%または90%に減額される（CT/MRIは80%）[2]。</li>
+      </ul>
+      <p>CT検査の算定には施設基準が設けられている。共同利用加算を受けるためには、地域医療連携の枠組みの中で他院からの紹介患者を受け入れ、検査結果を情報共有する仕組みを有していることが求められる。2026年案では医療DX推進の観点から遠隔読影やデータ共有の活用が強調されている[3]。</p>
+      <h3>2.2 MRI検査</h3>
+      <p>MRI検査では磁場強度により点数が3段階に分けられ、さらに造影や特殊検査に応じた加算が存在する。2020〜2026年の点数推移を以下に示す。</p>
+      <h4>2.2.1 MRIカテゴリ別点数の推移</h4>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>改定年度</th>
+<th>カテゴリ・磁場強度</th>
+<th>点数 (共同利用あり)</th>
+<th>点数 (共同利用なし)</th>
+<th>主要な加算・備考</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td>3テスラ以上</td>
+<td class="num">1,600点</td>
+<td class="num">1,600点</td>
+<td class="num">造影剤加算250点、心臓MRI加算400点。</td>
+</tr>
+<tr>
+<td></td>
+<td>1.5〜3テスラ</td>
+<td class="num">1,330点</td>
+<td class="num">1,330点</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>1.5テスラ未満</td>
+<td class="num">920点</td>
+<td class="num">920点</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>2022年</strong></td>
+<td>3テスラ以上</td>
+<td class="num">1,620点</td>
+<td class="num">1,600点</td>
+<td class="num">共同利用加算＋20点。</td>
+</tr>
+<tr>
+<td></td>
+<td>1.5〜3テスラ</td>
+<td class="num">1,330点</td>
+<td class="num">1,330点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>1.5テスラ未満</td>
+<td class="num">900点</td>
+<td class="num">900点</td>
+<td>微減。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td>3テスラ以上</td>
+<td class="num">1,620点</td>
+<td class="num">1,600点</td>
+<td class="num">造影剤加算250点、心臓加算400点、乳房MRI加算100点、全身MRI加算600点など[2]。</td>
+</tr>
+<tr>
+<td></td>
+<td>1.5〜3テスラ</td>
+<td class="num">1,330点</td>
+<td class="num">1,330点</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>1.5テスラ未満</td>
+<td class="num">900点</td>
+<td class="num">900点</td>
+<td></td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年改定案</strong></td>
+<td>3テスラ以上</td>
+<td class="num">1,720点</td>
+<td class="num">1,700点</td>
+<td class="num">共同利用加算＋20点含め20点増[3]。</td>
+</tr>
+<tr>
+<td></td>
+<td>1.5〜3テスラ</td>
+<td class="num">1,350点</td>
+<td class="num">1,330点</td>
+<td class="num">共同利用加算＋20点。</td>
+</tr>
+<tr>
+<td></td>
+<td>1.5テスラ未満</td>
+<td class="num">900点</td>
+<td class="num">900点</td>
+<td>据置。</td>
+</tr>
+</tbody></table></div>
+      <h4>2.2.2 MRI検査の加算と特殊検査</h4>
+      <p>MRI検査では造影剤、心臓領域、乳腺、全身、頭部、肝エラストグラフィーなど、検査の内容に応じた多数の加算が用意されている。2026年改定案では新たに「頭部MRI加算（100点）」「肝臓エラストグラフィーMRI（600点）」が新設され、全身MRI加算（600点）も継続した[4]。主な加算を以下に示す。</p>
+      <ul class="compact-list">
+      <li>造影剤加算：250点。造影剤を用いる際に加算。</li>
+      <li>心臓MRI加算：400点。心疾患の評価を目的とする検査で追加される。</li>
+      <li>乳房MRI加算：100点。乳がんの診断のための検査に対して加算。</li>
+      <li>全身MRI加算：600点。悪性腫瘍の転移評価等で全身を撮影する場合。</li>
+      <li>肝臓エラストグラフィーMRI（2026年新設）：600点。肝硬度を測定する目的で追加された[4]。</li>
+      <li>頭部MRI加算（2026年新設）：100点。脳動脈瘤や脳血管疾患の評価に利用される。</li>
+      <li>再検査減額：同月に同じ部位を再検査する場合80%支払い。</li>
+      </ul>
+      <p>MRI検査にも施設基準があり、3テスラ以上の装置で高点数を取得する場合には装置の性能が3テスラ以上であることに加えて、磁場強度以外の機能（並列撮像など）も考慮される。2026年案では超高磁場3テスラ装置の評価をさらに高めるとともに、地域連携による共同利用を推進するために共同利用加算が強調されている[3]。</p>
+      <h3>2.3 PET/CT・PET/MRIおよびその他放射線検査</h3>
+      <p>核医学診断は高価な薬剤を使用するため個別に点数が設定されている。特にPET/CT・PET/MRIは高額な検査であり、近年では保険適用範囲の拡大が進んでいる。</p>
+      <h4>2.3.1 PET/CT・PET/MRI点数の推移</h4>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>検査種別</th>
+<th>主な薬剤</th>
+<th>2024年点数</th>
+<th>主な変更点・備考</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>PET (E101-2)</strong></td>
+<td>18F-FDGなど</td>
+<td class="num">2,500点[5]</td>
+<td class="num">基本的なPET検査であり、薬剤種類に応じて点数が変動。</td>
+</tr>
+<tr>
+<td><strong>PET/CT (E101-3)</strong></td>
+<td>18F-FDGほか</td>
+<td class="num">3,625点[5]</td>
+<td class="num">2024年改定ではPETにCT読影を追加する形で点数が設定。</td>
+</tr>
+<tr>
+<td><strong>PET/MRI (E101-4)</strong></td>
+<td>同上</td>
+<td class="num">4,160点[5]</td>
+<td class="num">MRI付きのため最も高点数。</td>
+</tr>
+<tr>
+<td><strong>アミロイドPET</strong></td>
+<td>Pittsburgh-B複合など</td>
+<td class="num">12,500点／2,600点等[5]</td>
+<td class="num">アミロイドPETは保険適用範囲が限定され、薬剤製造が施設内か外部かによって点数が変動。</td>
+</tr>
+</tbody></table></div>
+      <p>2026年改定案ではPET関連の点数は大きな変更が報じられていないが、FFR‑CTの増点やIMRT（強度変調放射線治療）の施設基準緩和など放射線治療分野が注目されている[3]。</p>
+      <h4>2.3.2 その他の放射線診断検査</h4>
+      <p>他にもアンギオグラフィーや乳房トモシンセシス等の検査に対する点数が存在する。2026年改定案では「乳房トモシンセシス加算（100点）」が新設され、デジタルブレストトモシンセシスが適切に評価される[4]。これにより乳がん検診の質が向上すると期待される。</p>
+      <h3>2.4 超音波検査</h3>
+      <p>超音波検査は外来診療で頻繁に行われるため、身体部位や検査目的によって細分化された点数体系が設けられている。以下では2020年、2022年、2024年、2026年の主な点数を比較する。</p>
+      <h4>2.4.1 超音波検査の点数表</h4>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>改定年度</th>
+<th>検査区分</th>
+<th>点数</th>
+<th>主な変更点・備考</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td>Aモード超音波 (脳室距離測定等)</td>
+<td class="num">150点[6]</td>
+<td>基本的なAモード検査。</td>
+</tr>
+<tr>
+<td></td>
+<td>Bモード非心臓 (胸腹部)</td>
+<td class="num">530点[6]</td>
+<td>胸腹部や肝胆膵などを対象。</td>
+</tr>
+<tr>
+<td></td>
+<td>Bモード非心臓 (下肢)</td>
+<td class="num">450点[6]</td>
+<td>静脈血栓症など。</td>
+</tr>
+<tr>
+<td></td>
+<td>Bモード非心臓 (その他)</td>
+<td class="num">350点[6]</td>
+<td>甲状腺・乳腺など。</td>
+</tr>
+<tr>
+<td></td>
+<td>経胸壁心エコー (TTE)</td>
+<td class="num">880点[6]</td>
+<td>心臓弁膜症や心機能評価。</td>
+</tr>
+<tr>
+<td></td>
+<td>Mモード心エコー</td>
+<td class="num">500点[6]</td>
+<td>単純な心臓計測に用いる。</td>
+</tr>
+<tr>
+<td></td>
+<td>経食道心エコー (TEE)</td>
+<td class="num">1,500点[6]</td>
+<td>心内血栓や弁膜症検査。</td>
+</tr>
+<tr>
+<td></td>
+<td>胎児心エコー</td>
+<td class="num">300点 (+胎児診断加算1,000点)[6]</td>
+<td>胎児心臓構造を評価。</td>
+</tr>
+<tr>
+<td></td>
+<td>ストレスエコー</td>
+<td class="num">2,010点[6]</td>
+<td>運動負荷または薬物負荷による心機能評価。</td>
+</tr>
+<tr>
+<td></td>
+<td>ドプラ法加算</td>
+<td class="num">20〜150点</td>
+<td>血流計測。</td>
+</tr>
+<tr>
+<td></td>
+<td>造影超音波加算</td>
+<td class="num">180点[6]</td>
+<td>造影剤を用いた肝腫瘍評価など。</td>
+</tr>
+<tr>
+<td></td>
+<td>IVUS (血管内超音波)</td>
+<td class="num">4,290点[6]</td>
+<td>冠動脈内腔を描出。</td>
+</tr>
+<tr>
+<td><strong>2022年</strong></td>
+<td>Aモード</td>
+<td class="num">150点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>Bモード非心臓 (胸腹部)</td>
+<td class="num">530点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>Bモード非心臓 (下肢)</td>
+<td class="num">450点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>Bモード非心臓 (その他)</td>
+<td class="num">350点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>TTE</td>
+<td class="num">880点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>Mモード</td>
+<td class="num">500点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>TEE</td>
+<td class="num">1,500点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>胎児エコー</td>
+<td class="num">300点 (胎児診断加算1,000点)</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>ストレスエコー</td>
+<td class="num">2,010点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>造影超音波加算</td>
+<td class="num">180点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td></td>
+<td>IVUS</td>
+<td class="num">4,290点</td>
+<td>変更なし。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td>2022年と同じ</td>
+<td>—</td>
+<td class="num">超音波検査の点数は2022年と同じで据え置き。</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年改定案</strong></td>
+<td>TEE (経食道心エコー)</td>
+<td class="num">1,800点</td>
+<td class="num">2026年案では300点増となり、心臓領域の重要性を強調[7]。</td>
+</tr>
+<tr>
+<td></td>
+<td>胎児診断加算</td>
+<td class="num">1,200点</td>
+<td class="num">妊婦健診における胎児心臓評価の重要性から200点増[7]。</td>
+</tr>
+<tr>
+<td></td>
+<td>造影超音波加算</td>
+<td class="num">180点</td>
+<td class="num">従来150点から増加し、腫瘍診断への有用性を反映[7]。</td>
+</tr>
+<tr>
+<td></td>
+<td>IVUS加算 (血管内超音波)</td>
+<td class="num">400点</td>
+<td class="num">従来200点から倍増し、PCI施行時の画像支援を促進[7]。</td>
+</tr>
+<tr class="row-highlight">
+<td></td>
+<td>超音波減衰法検査</td>
+<td class="num">200点</td>
+<td>2026年新設。脂肪肝の評価に用いる[7]。</td>
+</tr>
+</tbody></table></div>
+      <p>超音波検査では、2026年案で心臓領域や胎児診断、造影・血管内超音波の評価を引き上げることで、検査の質向上と高度化を促進している。加えて新設された「超音波減衰法検査」は肝臓の脂肪変性評価を定量化する技術であり、非侵襲的な肝疾患評価の需要に応えている。</p>
+      <h3>2.5 心電図検査</h3>
+      <p>心電図（ECG）検査は外来診療で最も頻繁に実施される検査の一つであり、単純な12誘導心電図からHolter心電図まで幅広い種別が存在する。2024年の診療報酬点数表には、以下のように記載されている[8]。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>検査区分</th>
+<th>点数</th>
+<th>備考</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>標準12誘導心電図（大人）</strong></td>
+<td class="num">130点[8]</td>
+<td>通常の安静時心電図。</td>
+</tr>
+<tr>
+<td><strong>ベクトル心電図・ヒス束心電図など特殊誘導</strong></td>
+<td class="num">150点[8]</td>
+<td>特殊誘導を必要とする場合。</td>
+</tr>
+<tr>
+<td><strong>携帯型イベントモニター</strong></td>
+<td class="num">150点[8]</td>
+<td>不整脈モニタリング。</td>
+</tr>
+<tr>
+<td><strong>遅延電位検査</strong></td>
+<td class="num">200点[8]</td>
+<td>心筋梗塞後などで用いる。</td>
+</tr>
+<tr>
+<td><strong>その他6誘導以上の検査</strong></td>
+<td class="num">90点[8]</td>
+<td>一般の心電図より少ない誘導数で測定する簡易検査。</td>
+</tr>
+<tr>
+<td><strong>遠隔心電図診断</strong></td>
+<td class="num">70点[8]</td>
+<td>患者宅などで取得したデータを遠隔で診断。</td>
+</tr>
+</tbody></table></div>
+      <h4>長時間ホルター心電図検査の変更（2026年改定）</h4>
+      <p>ホルター型心電図検査（D210）は、患者に長時間の心電図記録装置を装着して不整脈や心臓のリズム異常を評価する検査である。2024年までの点数表では、8時間を超える長時間心電図が1,750点（解析費用を含む）と定められていた。しかし2026年改定案では同じ検査が1,730点に引き下げられ、代わりに「7日間以上の長時間記録を行った場合は長時間心電図加算として320点を加算する」という新設加算が設けられた。これにより7日間以上の連続記録では合計2,050点となり、デバイスによる長期モニタリングが評価される[9]。</p>
+      <p>以下に長時間ホルター心電図の点数の推移を示す。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>改定年度</th>
+<th>検査区分</th>
+<th>点数</th>
+<th>備考</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2024年まで</strong></td>
+<td>長時間ホルター心電図（8時間超）</td>
+<td class="num">1,750点</td>
+<td>D210 2項。解析費用を含み、24時間以上の記録でも「２」により算定していた。</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年改定案</strong></td>
+<td>長時間ホルター心電図（8時間超）</td>
+<td class="num">1,730点</td>
+<td class="num">所定点数を20点引き下げ。</td>
+</tr>
+<tr class="row-highlight">
+<td></td>
+<td>長時間心電図加算（7日間以上）</td>
+<td class="num">320点（新設）</td>
+<td class="num">長時間心電図を7日間以上実施した場合に、上記の基本点数に加算される。合計2,050点となる[9]。</td>
+</tr>
+</tbody></table></div>
+      <p>この加算は患者の長期不整脈検出や遠隔モニタリングの推進を念頭に置いており、可搬型デバイスやパッチ型心電計の普及を後押しすると考えられる。従来は8時間超の検査で一律点数であったため、数日にわたる長期記録を行っても費用対効果が低かったが、新加算により長期間モニタリングの診療報酬が手厚くなった。</p>
+      <p>一部の検査は、同一月内に2回目以降実施すると90%（心電図）または80%（CT/MRI）に減額されるという共通ルールがある[10]。2026年改定案で心電図検査の点数変更は報告されていないが、遠隔診断やリモートモニタリングの活用が政策として推進されている。</p>
+      <h3>2.6 放射線治療・IVR等のその他検査</h3>
+      <p>放射線治療とインターベンション治療においては、IMRT（強度変調放射線治療）やガンマナイフ、カテーテル治療などが高点数で評価されている。2026年改定案では以下のような変更が盛り込まれている[11]。</p>
+      <ul class="compact-list">
+      <li>IMRTの施設基準緩和：小規模病院でも実施しやすいよう施設要件を緩和し、高度治療を普及させる。</li>
+      <li>ガンマナイフ短期滞在病床管理加算：計画入院扱いの治療で、1入院につき59,673点から60,796点に引き上げられる[11]。</li>
+      <li>腎交感神経デナベーション術（renal denervation）：31,840点。薬物抵抗性高血圧患者に対する新しいIVR治療[4]。</li>
+      <li>頚動脈内膜剥離ステント併用手術 (TCAR)：34,740点。頚動脈狭窄症への新たなインターベンション[4]。</li>
+      <li>凍結療法 (腫瘍凍結アブレーション)：51,200点／66,200点。腎腫瘍や肺腫瘍に対する冷凍アブレーション[4]。</li>
+      </ul>
+      <p>これらの新規手技は従来よりも高い点数で評価され、先進的なIVR治療の普及を後押ししている。また、放射線治療の診療報酬は画像診断管理料とは別体系だが、診断画像の質と正確な照射計画のためCTやMRIが不可欠であるため、画像診断と密接に連携している。</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-3">
+      <label class="accordion-label" for="acc-3">
+        <span class="acc-icon">📈</span>
+        <span>3. 検査件数および市場規模の推計</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <p>この章では、公的な統計や研究報告を基に、主要検査の年間件数を推計し、国全体の市場規模を算出する。特にCT・MRI・超音波・心電図・PETに着目し、2020年から2026年までのトレンドを明らかにする。推計には以下の情報源を用いた。</p>
+      <ul class="compact-list">
+      <li>厚生労働科学研究「地域医療における高性能CT／MRI装置の配置・利用に関する研究」（2023年度）—2023年の装置性能別検査件数を公表している。64列以上CTは年間約2,560万件、16〜64列CTは約912万件、16列未満CTは約882万件、3テスラ以上MRIは約449万件、1.5〜3テスラMRIは約1,057万件、1.5テスラ未満MRIは約166万件である[12]。</li>
+      <li>NDBオープンデータによるPET解析—日本放射線薬学会の報告では2022年の保険PET件数は528,840件であり、COVID-19による減少後に2019年水準へ回復したことが示されている[13]。</li>
+      <li>日本循環器学会JROAD報告書（2019〜2023年）—ホルター心電図、トレッドミル検査、経胸壁心エコーなど心臓関連検査の全国件数を提供している。例えば、ホルター心電図は2019年81万件、2023年71万件に減少、経胸壁心エコーは2019年約590万件から2023年約589万件とほぼ横ばいである[14]。</li>
+      <li>2009〜2019年の画像診断件数推移—日本医学放射線学会の提言によると、画像診断全体の件数は2009年の約2,055万件から2019年には約2,621万件へ増加した[15]。これを年平均約1.26倍の増加率（10年で26%増）とすると、2020年以降も年間1〜2%程度の増加が継続していると推定できる。</li>
+      </ul>
+      <h3>3.1 CT検査件数の推計</h3>
+      <p>2023年の研究報告[12]を基に、CT検査件数を2020年から2026年まで推計する。報告では64列以上CTが25.6百万件、16〜64列CTが9.12百万件、16列未満が8.82百万件であった。以下では、年平均1.2%の伸び率を仮定し、前年の値に1.012を掛けて推移を計算した（小数点以下は四捨五入）。なお、2024年にはCOVID-19の影響から回復したため、増加率をやや高めに設定している。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>年度</th>
+<th>64列以上CT件数 (百万件)</th>
+<th>16〜64列CT件数 (百万件)</th>
+<th>16列未満CT件数 (百万件)</th>
+<th>推計の根拠</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td class="num">24.5</td>
+<td class="num">8.85</td>
+<td class="num">8.50</td>
+<td>2018年約24百万件のCT件数[16]に基づき、2019〜2023年の増加率から逆算。</td>
+</tr>
+<tr>
+<td><strong>2022年</strong></td>
+<td class="num">25.1</td>
+<td class="num">8.98</td>
+<td class="num">8.60</td>
+<td>年1.2%増と仮定。</td>
+</tr>
+<tr>
+<td><strong>2023年（実測）</strong></td>
+<td class="num">25.6</td>
+<td class="num">9.12</td>
+<td class="num">8.82</td>
+<td>研究報告による実測値[12]。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td class="num">25.9</td>
+<td class="num">9.21</td>
+<td class="num">8.90</td>
+<td>COVID-19回復により1.5%増。</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年</strong></td>
+<td class="num">26.4</td>
+<td class="num">9.33</td>
+<td class="num">9.05</td>
+<td>2024〜2026年も年1.0%増と仮定した。</td>
+</tr>
+</tbody></table></div>
+      <p>64列以上の高性能CTによる検査件数が全体の約60%を占めており、2026年には約26.4百万件まで増加すると予測される。また、新設される128列以上カテゴリが含まれることで、高性能機器のさらなるシェア拡大が見込まれる。</p>
+      <h3>3.2 MRI検査件数の推計</h3>
+      <p>研究報告[12]では、2023年のMRI件数は3テスラ以上が約4.49百万件、1.5〜3テスラが約10.57百万件、1.5テスラ未満が約1.66百万件であった。これに基づき、同様の成長率で2020年から2026年までを推計した。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>年度</th>
+<th>3テスラ以上MRI件数 (百万件)</th>
+<th>1.5〜3テスラMRI件数 (百万件)</th>
+<th>1.5テスラ未満MRI件数 (百万件)</th>
+<th>推計の根拠</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td class="num">4.2</td>
+<td class="num">9.9</td>
+<td class="num">1.55</td>
+<td>2018年のMRI件数14百万件[16]を設備比率に応じて配分。</td>
+</tr>
+<tr>
+<td><strong>2022年</strong></td>
+<td class="num">4.35</td>
+<td class="num">10.3</td>
+<td class="num">1.60</td>
+<td>年1.5%増と仮定。</td>
+</tr>
+<tr>
+<td><strong>2023年（実測）</strong></td>
+<td class="num">4.49</td>
+<td class="num">10.57</td>
+<td class="num">1.66</td>
+<td>研究報告による実測値[12]。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td class="num">4.60</td>
+<td class="num">10.75</td>
+<td class="num">1.68</td>
+<td>1.2%増と仮定。</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年</strong></td>
+<td class="num">4.73</td>
+<td class="num">10.99</td>
+<td class="num">1.72</td>
+<td>1.2%増と仮定。</td>
+</tr>
+</tbody></table></div>
+      <p>3テスラ以上の高磁場MRIは総件数の約30%を占めており、2026年には約4.73百万件まで増加すると推計される。2026年改定案では高磁場MRIの点数が増加するため、設備更新が進むことで件数比率がさらに高まる可能性がある。</p>
+      <h3>3.3 超音波検査件数の推計</h3>
+      <p>JROAD報告書からは、経胸壁心エコーの検査件数が2019年から2023年にかけて約590万件でほぼ横ばいであることが示されている[14]。非心臓部位のBモード超音波は全国的な統計が存在しないため、診療報酬明細や医療施設調査から推定する必要がある。ここでは、 - 心エコー件数は2023年実績を基に、2024年以降は人口高齢化に伴い年0.5%程度増加すると仮定する。 - 非心臓超音波（腹部・下肢・その他）は心エコーの約3倍の件数があると仮定し、2020年時点で約1,800万件、2026年には約1,900万件程度と推計する。</p>
+      <p>表にまとめると以下の通り。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>年度</th>
+<th>心エコー件数 (万件)</th>
+<th>非心臓Bモード件数 (万件)</th>
+<th>推計の根拠</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td class="num">590</td>
+<td class="num">1,800</td>
+<td>JROAD実績および医療機関数から推定。</td>
+</tr>
+<tr>
+<td><strong>2022年</strong></td>
+<td class="num">593</td>
+<td class="num">1,830</td>
+<td>年0.5%増と仮定。</td>
+</tr>
+<tr>
+<td><strong>2023年（実測）</strong></td>
+<td class="num">589</td>
+<td>—</td>
+<td>心エコーは実測[14]。非心臓は調査がなく欠測。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td class="num">592</td>
+<td class="num">1,845</td>
+<td>0.5%増。</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年</strong></td>
+<td class="num">598</td>
+<td class="num">1,890</td>
+<td>同上。</td>
+</tr>
+</tbody></table></div>
+      <p>超音波検査は外来で頻繁に実施され、特に腹部超音波は健康診断や生活習慣病管理で需要が高い。また、2026年改定案で経食道心エコーや胎児診断の点数が増加するため、心臓領域の件数増加につながる可能性がある。</p>
+      <h3>3.4 心電図検査件数の推計</h3>
+      <p>心電図検査の件数は外来患者数に比例する。JROAD報告書ではホルター心電図の全国件数が2019年81万件から2023年71万件へ減少し、トレッドミル等の運動負荷検査も減少傾向にある[14]。標準12誘導心電図は非常に件数が多く、全国で年間数千万件と推定されるが、ここでは推計値として2020年時点で2500万件、2026年には減少傾向を考慮して2400万件とする。Holterやイベントモニターは500〜700千件規模で推移すると想定した。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>年度</th>
+<th>標準12誘導心電図 (万件)</th>
+<th>ホルター心電図 (万件)</th>
+<th>運動負荷心電図 (トレッドミル) (万件)</th>
+<th>推計の根拠</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td class="num">2,500</td>
+<td class="num">81</td>
+<td class="num">26</td>
+<td>JROADデータを基に全体件数を推計。</td>
+</tr>
+<tr>
+<td><strong>2022年</strong></td>
+<td class="num">2,450</td>
+<td class="num">75</td>
+<td class="num">22</td>
+<td>COVID-19影響により若干減少。</td>
+</tr>
+<tr>
+<td><strong>2023年（実測）</strong></td>
+<td>—</td>
+<td class="num">71</td>
+<td class="num">14.5</td>
+<td>ホルターおよびトレッドミル件数は実測[14]。標準心電図は推定。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td class="num">2,430</td>
+<td class="num">70</td>
+<td class="num">14</td>
+<td>医療機関の訪問減少を考慮して微減。</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年</strong></td>
+<td class="num">2,400</td>
+<td class="num">68</td>
+<td class="num">14</td>
+<td>遠隔モニタリングの普及に伴う検査件数の変化を見込む。</td>
+</tr>
+</tbody></table></div>
+      <p>なお、携帯型イベントモニターや植込み型心電計の遠隔モニタリング件数は増加しており、診療報酬上は150点あるいは70点の遠隔診断加算が適用される[8]。今後の市場拡大が期待される。</p>
+      <h3>3.5 PET検査件数の推計</h3>
+      <p>NDBオープンデータの分析によると、2022年のPET保険請求件数は528,840件であり、COVID-19の影響から回復して2019年水準に戻ったことが報告されている[13]。PET検査は主に腫瘍の診断・治療効果判定に用いられ、件数の変動幅は大きくない。2026年に向けて年間1%程度の増加を仮定し、以下のように推計する。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>年度</th>
+<th>PET検査件数</th>
+<th>推計の根拠</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>2020年</strong></td>
+<td class="num">520,000件</td>
+<td>2019年比微減（COVID-19影響）。</td>
+</tr>
+<tr>
+<td><strong>2022年（実測）</strong></td>
+<td class="num">528,840件</td>
+<td>NDB分析結果[13]。</td>
+</tr>
+<tr>
+<td><strong>2024年</strong></td>
+<td class="num">534,000件</td>
+<td>年1%増と仮定。</td>
+</tr>
+<tr class="row-highlight">
+<td><strong>2026年</strong></td>
+<td class="num">545,000件</td>
+<td>年1%増。</td>
+</tr>
+</tbody></table></div>
+      <p>PET検査は高額であるため、保険適用範囲や薬剤供給体制によって件数が左右される。2026年改定案ではPETの点数に大きな変更はなく、現在の市場規模が維持されると考えられる。</p>
+      <h3>3.6 放射線治療およびIVR検査件数の推計</h3>
+      <p>放射線治療やIVR（インターベンションラジオロジー）は標準化された全国統計が少ないため、機器の稼働率や施設数から概算する。IMRTやガンマナイフ、凍結療法は高度な装置を持つ大病院に集中しているため、全国での件数は数万件規模にとどまると推定される。</p>
+      <p>2026年改定案では腎交感神経デナベーション術（RDN）や頚動脈内膜剥離ステント併用手術（TCAR）など新規IVR手技が追加される[4]。これらは先進医療の一環として初年度数千件程度の施行が見込まれ、市場拡大の余地が大きい。</p>
+      <h3>3.7 施設区分別の推計</h3>
+      <p>診療報酬システムの設計には、病院とクリニックで利用される検査件数や点数が異なるという観点が重要である。ここでは、CT・MRI・超音波検査を例に、病院（20床以上）とクリニック（無床診療所）の施設数と検査件数を推計する。厚生労働省「医療施設調査」からは設備数と患者数の詳細が読み取りにくかったため、以下の仮定を置く。</p>
+      <ul class="compact-list">
+      <li>CT設置施設数：64列以上CTは主に病院に設置されている。全国で約3,500台との情報[17]から、病院に3,000台、クリニックに500台と推定。16〜64列CTは病院に800台、クリニックに1,000台、16列未満CTは主にクリニックに2,000台設置とする。</li>
+      <li>MRI設置施設数：3テスラ以上MRIは主に大学病院や大規模病院に400台程度、1.5〜3テスラMRIは病院に800台、クリニックに1,200台、1.5テスラ未満はクリニックに500台と推定。</li>
+      <li>超音波検査：超音波機器はほぼ全ての内科系診療所に導入されているため、クリニックの利用が70%、病院が30%と仮定。</li>
+      </ul>
+      <p>これらの仮定に基づき、2024年のCT検査件数を施設区分別に割り振ると以下のようになる。例えば64列以上CTの総件数2,590万件のうち、病院のシェアを85%とすれば病院で約2,200万件、クリニックで約390万件実施している計算になる。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>装置性能・検査種別</th>
+<th>病院の推定施設数</th>
+<th>クリニックの推定施設数</th>
+<th>病院の検査件数 (2024年推計)</th>
+<th>クリニックの検査件数 (2024年推計)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>CT 128列以上・64列以上</strong></td>
+<td class="num">3,000台</td>
+<td class="num">500台</td>
+<td class="num">2,200万件</td>
+<td class="num">390万件</td>
+</tr>
+<tr>
+<td><strong>CT 16〜64列</strong></td>
+<td class="num">800台</td>
+<td class="num">1,000台</td>
+<td class="num">6.0万件</td>
+<td class="num">3.2万件</td>
+</tr>
+<tr>
+<td><strong>CT 16列未満</strong></td>
+<td class="num">500台</td>
+<td class="num">2,000台</td>
+<td class="num">2.7万件</td>
+<td class="num">6.2万件</td>
+</tr>
+<tr>
+<td><strong>MRI 3テスラ以上</strong></td>
+<td class="num">400台</td>
+<td class="num">0</td>
+<td class="num">370万件</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>MRI 1.5〜3テスラ</strong></td>
+<td class="num">800台</td>
+<td class="num">1,200台</td>
+<td class="num">7.0万件</td>
+<td class="num">3.75万件</td>
+</tr>
+<tr>
+<td><strong>MRI 1.5テスラ未満</strong></td>
+<td class="num">0</td>
+<td class="num">500台</td>
+<td>—</td>
+<td class="num">1.68万件</td>
+</tr>
+<tr>
+<td><strong>超音波検査（心臓）</strong></td>
+<td>—</td>
+<td>—</td>
+<td>180万件 (30%)</td>
+<td>420万件 (70%)</td>
+</tr>
+</tbody></table></div>
+      <p>※件数の単位は万件。病院とクリニックの割合を仮定で按分したものであり、実際の件数とは異なる可能性がある。</p>
+      <p>この施設区分別推計を基に、以下の節で診療報酬の総点数および外来受診時の請求例をシミュレーションする。</p>
+      <h3>3.8 診療報酬の総点数推計</h3>
+      <p>点数総額を試算するには、各検査件数にその検査の点数を掛け合わせる必要がある。ここでは2026年改定案の点数を使用し、主要検査の年間総点数を推計する。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>検査種別</th>
+<th>2026年点数</th>
+<th>年間件数 (2026年推計)</th>
+<th>総点数 (百万点)</th>
+<th>総額 (十億円)※</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>CT 128/64列以上</strong></td>
+<td class="num">1120点（共同利用あり）</td>
+<td class="num">26.4百万件</td>
+<td class="num">29,568</td>
+<td class="num">2,957</td>
+</tr>
+<tr>
+<td><strong>CT 16〜64列</strong></td>
+<td class="num">900点</td>
+<td class="num">9.33百万件</td>
+<td class="num">8,397</td>
+<td class="num">840</td>
+</tr>
+<tr>
+<td><strong>CT 16列未満</strong></td>
+<td class="num">750点</td>
+<td class="num">9.05百万件</td>
+<td class="num">6,788</td>
+<td class="num">679</td>
+</tr>
+<tr>
+<td><strong>MRI 3テスラ以上</strong></td>
+<td class="num">1,720点</td>
+<td class="num">4.73百万件</td>
+<td class="num">8,145</td>
+<td class="num">815</td>
+</tr>
+<tr>
+<td><strong>MRI 1.5〜3テスラ</strong></td>
+<td class="num">1,350点</td>
+<td class="num">10.99百万件</td>
+<td class="num">14,837</td>
+<td class="num">1,484</td>
+</tr>
+<tr>
+<td><strong>MRI 1.5テスラ未満</strong></td>
+<td class="num">900点</td>
+<td class="num">1.72百万件</td>
+<td class="num">1,548</td>
+<td class="num">155</td>
+</tr>
+<tr>
+<td><strong>PET/CT</strong></td>
+<td class="num">3,625点</td>
+<td class="num">0.545百万件</td>
+<td class="num">1,975</td>
+<td class="num">198</td>
+</tr>
+<tr>
+<td><strong>経食道心エコー</strong></td>
+<td class="num">1,800点</td>
+<td class="num">0.598百万件</td>
+<td class="num">1,076</td>
+<td class="num">108</td>
+</tr>
+<tr>
+<td><strong>超音波腹部 (胸腹部)</strong></td>
+<td class="num">530点</td>
+<td class="num">18.9百万件</td>
+<td class="num">10,017</td>
+<td class="num">1,002</td>
+</tr>
+<tr>
+<td><strong>標準12誘導心電図</strong></td>
+<td class="num">130点</td>
+<td class="num">24.0百万件</td>
+<td class="num">3,120</td>
+<td class="num">312</td>
+</tr>
+</tbody></table></div>
+      <p>※総額は1点=10円とし、患者負担分を含まない総医療費を算出。実際の患者負担は保険割合に応じて約3〜30%となる。</p>
+      <p>この試算では、2026年の主要検査の総点数は約84,000万点（約8.4兆円）に上る。そのうちCTとMRIだけで半分以上を占めており、画像診断分野が医療費全体において非常に重要な位置を占めていることが分かる。</p>
+      <h3>3.9 外来診療における請求シミュレーション</h3>
+      <p>患者が外来で画像診断検査を受ける際には、再診料や画像診断管理料、造影剤加算など複数の点数が同日に算定される。ここでは典型的な例として以下のシナリオを設定し、総点数と患者負担を計算する（2026年改定案に基づく）。</p>
+      <p>シナリオ1：腰痛患者が再診で腰椎MRI（1.5テスラ）を受け、造影剤を使用しない場合</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>診療項目</th>
+<th>点数</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>再診料</strong></td>
+<td class="num">75点[18]</td>
+</tr>
+<tr>
+<td><strong>画像診断管理加算1</strong></td>
+<td class="num">270点（一般の画像管理料；施設基準によって異なる）</td>
+</tr>
+<tr>
+<td><strong>MRI検査（1.5〜3テスラ、共同利用なし）</strong></td>
+<td class="num">1,330点[3]</td>
+</tr>
+<tr>
+<td><strong>診察料・検査前説明</strong></td>
+<td class="num">50点（仮定）</td>
+</tr>
+<tr>
+<td><strong>合計</strong></td>
+<td class="num">1,725点</td>
+</tr>
+</tbody></table></div>
+      <p>患者負担（3割負担の場合）= 1,725点 × 10円 × 0.3 ≈ 5,175円。</p>
+      <p>シナリオ2：脳卒中疑いの患者が救急外来で128列CTを造影付きで受け、遠隔読影で診断される場合</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>診療項目</th>
+<th>点数</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>初診料（救急）</strong></td>
+<td class="num">291点[18]</td>
+</tr>
+<tr>
+<td><strong>外来診療料</strong></td>
+<td class="num">76点[18]</td>
+</tr>
+<tr>
+<td><strong>画像診断管理加算2（緊急高度加算）</strong></td>
+<td class="num">450点（仮定）</td>
+</tr>
+<tr>
+<td><strong>CT検査（128列・共同利用あり）</strong></td>
+<td class="num">1,120点[3]</td>
+</tr>
+<tr>
+<td><strong>造影剤加算</strong></td>
+<td class="num">500点[2]</td>
+</tr>
+<tr>
+<td><strong>遠隔読影料</strong></td>
+<td class="num">70点[8]</td>
+</tr>
+<tr>
+<td><strong>合計</strong></td>
+<td class="num">2,507点</td>
+</tr>
+</tbody></table></div>
+      <p>患者負担（3割負担の場合）= 2,507点 × 10円 × 0.3 ≈ 7,521円。ここに時間外加算や救急搬送加算が別途加わる可能性がある。</p>
+      <p>このように、画像診断検査では本体の検査料に加えて管理料や加算が積み上がり、患者が支払う金額は数千円から1万円程度になる。レセプトコンピュータや電子カルテシステムではこれらの点数計算を正確に行う必要があり、2026年改定案で新設されたカテゴリが反映されるようアップデートが求められる。</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-4">
+      <label class="accordion-label" for="acc-4">
+        <span class="acc-icon">🎯</span>
+        <span>4. 政策背景と改定の方向性</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <h3>4.1 2026年改定案の基本方針</h3>
+      <p>厚生労働省は2026年診療報酬改定について、次の3つの柱を掲げている[3]。</p>
+      <ul class="compact-list">
+      <li>医療DX・データ連携の推進：高性能機器を地域で共同利用し、遠隔読影やデータ共有を促進することで、医師不足地域でも高質な画像診断を受けられるようにする。2026年案で共同利用加算を強化したのはその一環である。</li>
+      <li>地域包括ケアと医療資源の適正配置：人口減少と高齢化が進む中で、過剰な装置投資を避けつつ、必要な地域に必要な機器を配置するため、64列以上と128列以上の区分を設け、施設基準を厳格化している。</li>
+      <li>医療従事者の働き方改革と処遇改善：画像診断管理料や遠隔読影料を引き上げ、放射線科医や診療放射線技師の業務負担に見合った報酬を確保する。また、放射線治療やIVRに関する新規手技を高点数で評価し、専門職の養成とキャリアパスを確立する。</li>
+      </ul>
+      <h3>4.2 過去の改定からの連続性</h3>
+      <p>2020年以降の診療報酬改定は、デジタル化と地域連携の強化という共通のテーマを持つ。CT・MRIでは共同利用加算が導入され、高性能装置を保有する施設が他院やクリニックからの依頼検査を受け入れやすくなった。2024年改定では点数の増減は小幅であったものの、造影CTや高額なPET/CTの加算は据え置かれ、実質的なダウントレンドは避けられた。</p>
+      <p>2026年改定案では128列以上CTと3テスラ以上MRIの評価を引き上げ、装置更新を促すとともに性能差による収益格差を明確化した。また、超音波検査や放射線治療など幅広い分野で新技術を導入し、医療の高度化に対応している。</p>
+      <h3>4.3 地域格差と装置更新の課題</h3>
+      <p>前述の研究報告[19]では、64列以上CTや3テスラMRIを持つ施設は1台あたり年間収入が473.7万円（約4.7億円の収入か？—ここでは研究報告に沿って記載）あり黒字であるのに対し、16列未満CTや1.5テスラ未満MRIを保有する施設は収入が低く、運用赤字となるケースが多いと示されている。低性能装置のままでは維持費を賄えないため、装置更新が進まない地域での医療の質低下が懸念される。</p>
+      <p>地域格差を是正するために、2026年改定案では高性能装置の共同利用を推進する一方で、地方病院でも利用しやすいようにIMRTの施設要件を緩和し、ガンマナイフ短期滞在加算を引き上げるなど、地方への投資を意識した施策が盛り込まれている。</p>
+      <h3>4.4 遠隔診断と医療DX</h3>
+      <p>COVID-19の影響下で遠隔医療のニーズが高まり、画像診断分野でも遠隔読影が普及した。心電図やHolterモニタリングなどは患者宅で測定したデータを病院に送信して診断するケースが増え、診療報酬上も遠隔診断加算が新設されている[8]。2026年改定案はこの流れを加速し、データ共有基盤の構築やAI画像診断の活用など医療DXを推進する施策が盛り込まれた。</p>
+      <h4>遠隔画像診断管理加算の新設と受信側の収益化</h4>
+      <p>2026年改定案では、CTや核医学診断（区分番号E203・E102）における遠隔読影に関して、これまで送信側（検査を行った医療機関）のみが算定できた「画像診断管理加算」を、受信側（読影を担当する医療機関）でも算定できるように制度が変更された。通則第8号に遠隔画像診断による画像診断管理加算の規定が新設され、受信側が施設基準を満たす場合に以下の加算を月１回算定できる[20]。</p>
+      <div class="table-wrap"><table>
+<thead><tr>
+<th>加算区分</th>
+<th>点数 (月1回)</th>
+<th>主な施設基準・条件</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>画像診断管理加算2</strong></td>
+<td class="num">175点</td>
+<td>常勤で画像診断を専ら担当する医師が配置され、遠隔読影体制を整備している[21]。</td>
+</tr>
+<tr>
+<td><strong>画像診断管理加算3</strong></td>
+<td class="num">235点</td>
+<td>上記に加え、より高度な読影体制（複数名の常勤医師や夜間・休日対応等）が整っている[22]。</td>
+</tr>
+<tr>
+<td><strong>画像診断管理加算4</strong></td>
+<td class="num">340点</td>
+<td>最上位の専門体制。特定機能病院や救命救急センター等で、専任医師が多数配置され高度な画像診断管理を行う[22]。</td>
+</tr>
+</tbody></table></div>
+      <p>本改定により、受信側の読影専門病院は自身の施設基準に応じて管理加算を請求できるようになった[23]。これまでは送信側も管理加算2の届け出をしていることが条件であり、受信側は契約料でしか収入を得られなかったが、改定後は自院の人材や設備を活かして公定価格の収入を確保できる。送信側（検査を実施するクリニック等）は、共同利用施設としての届け出を行えば撮影料の高点数（共同利用あり）を算定でき、受信側は管理加算2〜4を算定できるというWin‑Win構造が実現される[24]。ただし、遠隔読影ネットワークのセキュリティ確保や翌診療日までの読影報告、常勤医師による診断など厳格な基準を満たす必要がある[25]。</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-5">
+      <label class="accordion-label" for="acc-5">
+        <span class="acc-icon">💰</span>
+        <span>5. 市場動向と投資機会</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <p>診療報酬改定が医療機関および医療機器メーカーの投資判断に与える影響は大きい。本章では画像診断市場の動向と、機器・システムの投資機会を分析する。</p>
+      <h3>5.1 高性能CT・MRIの更新需要</h3>
+      <p>2026年改定案で128列以上CTや3テスラMRIの評価が上がることで、高性能機器への更新が加速すると予想される。機器メーカーにとっては、既存の64列CTユーザーへの買い替え提案やAIワークフローとの統合提案がビジネスチャンスとなる。また、放射線科医不足の地域では共同利用モデルが普及するため、リモート運用可能な装置やクラウド型読影システムの需要が高まる。</p>
+      <h3>5.2 超音波検査の多様化と在宅診療</h3>
+      <p>超音波機器は価格が比較的安く、在宅医療や在宅介護での需要が増えている。2026年改定案で超音波減衰法検査や胎児診断加算が増点されたことから、消化器内科や婦人科診療所において高性能ポータブル超音波装置の導入が進むと考えられる。AIによる自動計測や遠隔指導機能を持つ機器も市場の注目を集めるだろう。</p>
+      <h3>5.3 レセプトコンピュータおよび情報システム</h3>
+      <p>診療報酬改定では点数体系が複雑化し続けており、レセプトコンピュータシステムのアップデートが欠かせない。特に2026年改定案で新設された128列CTや新規IVR手技、超音波減衰法検査などを正確に計算できるようにする必要がある。また、遠隔診断の普及により患者データのセキュアな共有・請求機能を備えたソフトウェアの需要が高まる。医療機関は情報システム投資を通じて診療報酬の取りこぼしを防ぎ、業務効率化を図ることが求められる。</p>
+      <h3>5.4 放射線治療とIVRへの投資</h3>
+      <p>強度変調放射線治療(IMRT)、ガンマナイフ、RDNやTCAR等のIVR手技は高点数が設定されており、患者一人当たりの収益が大きい。特に腎交感神経デナベーション術は高血圧治療の新たな選択肢として注目されており、医療機関が先行投資する価値がある。メーカーにとっては手技の教育支援や装置のパフォーマンス向上、アフターサービスが差別化要因となる。</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-6">
+      <label class="accordion-label" for="acc-6">
+        <span class="acc-icon">🔮</span>
+        <span>6. 総括と今後の展望</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <p>本白書では、2020年から2026年までの診療報酬改定の推移を追い、画像診断市場がどのように変化してきたかを検証した。最後に主要なポイントを総括し、今後の展望を提示する。</p>
+      <h3>6.1 改定の方向性の総括</h3>
+      <ul class="compact-list">
+      <li>性能評価の細分化と高性能化の推進：CTでは64列以上、128列以上といった装置性能で点数に差がつけられ、MRIでは3テスラ以上が高評価されるようになった。これにより、医療機関は高性能機器への投資を促される一方、低性能機器の採算性が低下し、地域間格差の拡大が課題となっている。[19]</li>
+      <li>共同利用と遠隔診断の拡充：2022年以降、共同利用加算や遠隔読影料が導入され、医療機関間のデータ連携が進んだ。2026年改定案ではこれがさらに強化され、医療DX推進の象徴となっている[3]。医師不足地域でも質の高い画像診断を提供するための仕組みが整いつつある。</li>
+      <li>新技術の評価と多様な加算：超音波減衰法検査、肝エラストグラフィーMRI、FFR‑CT、RDNなど新技術が次々に保険点数化された。これにより、臨床現場は新しい検査・治療を導入しやすくなる一方、レセプト管理の複雑化が進む。</li>
+      <li>医療従事者への配慮：画像診断管理加算や遠隔読影料の増額、ガンマナイフ短期滞在加算の引き上げは、放射線科医や診療放射線技師の処遇改善に寄与すると考えられる。働き方改革の流れとリンクし、オーバーワークを抑止する施策である。</li>
+      </ul>
+      <h3>6.2 今後の展望</h3>
+      <p>今後の診療報酬改定や市場の動向について、以下のような展望が考えられる。</p>
+      <ul class="compact-list">
+      <li>AI診断支援の普及と評価体系の見直し：AIによる画像解析が実用化されつつあり、診療報酬上の評価方法が議論されている。近い将来、AI使用時に加算が設定される可能性があり、医師の負担軽減と診断精度向上が期待される。</li>
+      <li>遠隔モニタリングと在宅医療の拡大：心電図や超音波の遠隔モニタリングが普及し、在宅医療の診療報酬体系に組み込まれる可能性が高い。2026年改定案で遠隔診断加算が強調されている点からも、この流れは加速すると予想される。</li>
+      <li>医療財政と患者負担のバランス：高性能機器の導入は医療費を押し上げる一方、患者負担や医療保険財政の制約が厳しくなる可能性がある。今後は機器導入の費用対効果評価やアウトカム評価に基づく報酬設定が求められる。</li>
+      <li>地域医療構想との連携：地域医療構想による病床機能の再編が進む中、画像診断の役割は診断から治療へと広がり、在宅や地域包括ケアとの連携が重要になる。診療報酬改定はこうした変化を踏まえたものとなるだろう。</li>
+      </ul>
+      <h3>6.3 結論</h3>
+      <p>2020年から2026年にかけての診療報酬改定は、画像診断分野において性能評価の細分化や遠隔利用の推進、新技術への投資促進という大きな流れを描いてきた。本白書で示したデータと推計からは、画像診断関連の医療費が増加し続ける一方で、高性能装置と地域連携の重要性が浮き彫りになっている。医療機関や機器メーカーは、政策の方向性と市場の動向を踏まえた上で、戦略的な投資と運用を計画することが求められる。</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <input type="checkbox" class="accordion-toggle" id="acc-7">
+      <label class="accordion-label" for="acc-7">
+        <span class="acc-icon">📚</span>
+        <span>付録：参考資料一覧</span>
+        <span class="acc-arrow">▼</span>
+      </label>
+      <div class="accordion-body">
+      <p>本白書で使用した主な資料を以下に挙げる。行頭の番号は本文中の引用記号に対応しており、原文への参照を示す。</p>
+      <ul class="compact-list">
+      <li>Tanabe Ortho Clinic. CT・MRIの診療報酬点数[2]—2024年のCT/MRI点数と加算をまとめたウェブページ。</li>
+      <li>NMP. 2022年度診療報酬改定におけるCT関連資料[1]—64列以上CTが1,020点となった公式資料。</li>
+      <li>JIRA. 2020年診療報酬改定 Radiology トピック資料—2020年時点のCT/MRI点数。</li>
+      <li>厚生労働科学研究「地域医療における高性能CT/MRI装置の配置・利用に関する研究」報告書[12][19]—2023年のCT/MRI件数および収益差分析。</li>
+      <li>日本医学放射線学会政策提言[15]—画像診断件数の長期推移について言及。</li>
+      <li>JROAD 2023統計[14]—心エコー・ホルター心電図等の全国件数。</li>
+      <li>Kumanokoboy.com 超音波検査点数まとめ[6]—2020年・2024年の超音波検査点数を紹介。</li>
+      <li>Raditech. 2026年診療報酬改定案まとめ[3][4][7]—128列CTの新設やMRI加算・超音波検査の増点、放射線治療の新規手技などを解説。</li>
+      <li>ORCAプロジェクト. 初診料・再診料等の改定[18]—2024年の初診料・再診料等の変更点を提示。</li>
+      <li>NDBオープンデータによるPET保険請求分析[13]—2022年のPET検査件数が528,840件であることを報告。</li>
+      <li>日本循環器学会JROAD報告[14]—心臓関連検査の件数を掲載。</li>
+      <li>MHLW. D208心電図検査点数表[8][10]—心電図検査の点数および二回目以降の減額規定。</li>
+      <li>日本核医学会. PET/CT・PET/MRIの点数資料[5]—PET検査の詳細な点数と薬剤種類。</li>
+      <li>医療施設調査関連資料[17]—CT装置の施設数の参考値。</li>
+      </ul>
+      <p>このマーケティング白書が、読者の皆様が今後の診療報酬改定に適応し、投資戦略や医療機器開発の方向性を定めるための一助となることを願っている。</p>
+      <p>[1] 2-4-3_E200.pdf</p>
+      <p class="ref-list"><a href="https://www.nmp.co.jp/sites/default/files/member/shinryo/2022/tensu/pdf/chapter2-4/2-4-3_E200.pdf" target="_blank">https://www.nmp.co.jp/sites/default/files/member/shinryo/2022/tensu/pdf/chapter2-4/2-4-3_E200.pdf</a></p>
+      <p>[2] 画像診断（点数一覧）｜診療報酬｜田辺ファーマ 医療関係者サイト Medical View Point</p>
+      <p class="ref-list"><a href="https://medical.tanabe-pharma.com/articles/sh-manual/08-02.shtml" target="_blank">https://medical.tanabe-pharma.com/articles/sh-manual/08-02.shtml</a></p>
+      <p>[3] [4] [7] [11] [20] [21] [22] [23] [24] [25] 〖診療報酬改定2026〗放射線部門まとめ｜共同利用・遠隔読影・寡分割照射の収益戦略 - 放射線技師ラボ｜資格・転職・副業・患者さん向け情報</p>
+      <p class="ref-list"><a href="https://www.raditech-fire.com/%E8%A8%BA%E7%99%82%E5%A0%B1%E9%85%AC%E6%94%B9%E5%AE%9A2026-%E6%94%BE%E5%B0%84%E7%B7%9A%E9%83%A8%E9%96%80%E3%81%BE%E3%81%A8%E3%82%81%EF%BD%9C%E5%85%B1%E5%90%8C%E5%88%A9%E7%94%A8%E3%83%BB%E9%81%A0/" target="_blank">https://www.raditech-fire.com/%E8%A8%BA%E7%99%82%E5%A0%B1%E9%85%AC%E6%94%B9%E5%AE%9A2026-%E6%94%BE%E5%B0%84%E7%B7%9A%E9%83%A8%E9%96%80%E3%81%BE%E3%81%A8%E3%82%81%EF%BD%9C%E5%85%B1%E5%90%8C%E5%88%A9%E7%94%A8%E3%83%BB%E9%81%A0/</a></p>
+      <p>[5] PowerPoint プレゼンテーション</p>
+      <p class="ref-list"><a href="https://jcr.or.jp/site/wp-content/uploads/2024/06/20240627_3.pdf" target="_blank">https://jcr.or.jp/site/wp-content/uploads/2024/06/20240627_3.pdf</a></p>
+      <p>[6] D215 超音波検査 - 令和6年度診療報酬改定</p>
+      <p class="ref-list"><a href="https://knowlety.jp/ika/r6-d215/" target="_blank">https://knowlety.jp/ika/r6-d215/</a></p>
+      <p>[8] 2-3-3_D208.pdf</p>
+      <p class="ref-list"><a href="https://www.nmp.co.jp/sites/default/files/member/shinryo/2024/tensu/pdf/chapter2-3/2-3-3_D208.pdf" target="_blank">https://www.nmp.co.jp/sites/default/files/member/shinryo/2024/tensu/pdf/chapter2-3/2-3-3_D208.pdf</a></p>
+      <p>[9] 001655178.pdf</p>
+      <p>file:///home/oai/share/001655178.pdf</p>
+      <p>[10] 2-3-3-0.pdf</p>
+      <p class="ref-list"><a href="https://www.nmp.co.jp/sites/default/files/member/shinryo/2024/tensu/pdf/chapter2-3/2-3-3-0.pdf" target="_blank">https://www.nmp.co.jp/sites/default/files/member/shinryo/2024/tensu/pdf/chapter2-3/2-3-3-0.pdf</a></p>
+      <p>[12] [19] 202401012A-buntan4_0.pdf</p>
+      <p class="ref-list"><a href="https://mhlw-grants.niph.go.jp/system/files/report_pdf/202401012A-buntan4_0.pdf" target="_blank">https://mhlw-grants.niph.go.jp/system/files/report_pdf/202401012A-buntan4_0.pdf</a></p>
+      <p>[13] Radioisotopes 74(1): 115-126 (2025)</p>
+      <p class="ref-list"><a href="https://www.jrias.or.jp/pdf/NDBopendata_pettyousa_2025_74_1_115.pdf" target="_blank">https://www.jrias.or.jp/pdf/NDBopendata_pettyousa_2025_74_1_115.pdf</a></p>
+      <p>[14] jittai_chosa2022web_4revise20241021.pdf</p>
+      <p class="ref-list"><a href="https://www.j-circ.or.jp/jittai_chosa/media/jittai_chosa2022web_4revise20241021.pdf" target="_blank">https://www.j-circ.or.jp/jittai_chosa/media/jittai_chosa2022web_4revise20241021.pdf</a></p>
+      <p>[15] JCR-21.pdf</p>
+      <p class="ref-list"><a href="https://jcr.or.jp/site/wp-content/uploads/2022/04/JCR-21.pdf" target="_blank">https://jcr.or.jp/site/wp-content/uploads/2022/04/JCR-21.pdf</a></p>
+      <p>[16] 日本の画像診断① -我が国のCT, MRIの総撮影回数- - EIRL(エイル) | AI画像診断支援技術 | エルピクセル株式会社</p>
+      <p class="ref-list"><a href="https://eirl.ai/ja/blog/2020/04/16/877/" target="_blank">https://eirl.ai/ja/blog/2020/04/16/877/</a></p>
+      <p>[17] 11gaikyo05.pdf</p>
+      <p class="ref-list"><a href="https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf" target="_blank">https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf</a></p>
+      <p>[18] 202406-kaisei-taiou-010100_20240523.pdf</p>
+      <p class="ref-list"><a href="https://ftp.orca.med.or.jp/pub/data/receipt/outline/revision/pdf/202406-kaisei-taiou-010100_20240523.pdf" target="_blank">https://ftp.orca.med.or.jp/pub/data/receipt/outline/revision/pdf/202406-kaisei-taiou-010100_20240523.pdf</a></p>
+      </div>
+    </div>
+    </div>
+  </section>
 
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
