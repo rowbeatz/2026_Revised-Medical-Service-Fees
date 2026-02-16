@@ -225,7 +225,7 @@
 
  .toc-inner a {
  display: block;
- padding: 12px 16px;
+ padding: 12px 8px;
  font-size: 0.75rem;
  font-weight: 600;
  color: var(--text-muted);
@@ -239,6 +239,26 @@
  color: var(--brand-primary);
  border-bottom-color: var(--brand-primary);
  }
+
+/* Desktop: Wrap navigation to show all items */
+@media (min-width: 900px) {
+  .toc-inner {
+    flex-wrap: wrap;       /* Allow items to wrap to next line */
+    justify-content: center; /* Center align the items */
+    overflow-x: visible;   /* Remove scroll behavior */
+    height: auto;          /* Allow height to grow */
+    padding-bottom: 4px;   /* Add breathing room */
+  }
+  .toc-bar {
+    padding: 0 16px;       /* Optimize outer padding */
+    height: auto;          /* Allow bar to grow */
+  }
+  .toc-inner a {
+    white-space: nowrap;   /* Keep individual items single line */
+    border-bottom-width: 3px; /* Slightly thicker hover border for visibility */
+  }
+}
+
 
  /* === CONTENT === */
  .content {
